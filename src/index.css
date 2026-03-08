@@ -1,0 +1,365 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    /* Dark Futuristic Theme */
+    --background: 220 25% 5%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 20% 8%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 20% 8%;
+    --popover-foreground: 220 10% 95%;
+
+    /* Neon Primary (Cyan) */
+    --primary: 180 100% 50%;
+    --primary-foreground: 220 25% 5%;
+
+    /* Neon Secondary (Purple) */
+    --secondary: 260 100% 65%;
+    --secondary-foreground: 220 10% 95%;
+
+    /* Neon Accent (Blue) */
+    --accent: 220 100% 60%;
+    --accent-foreground: 220 10% 95%;
+
+    /* Muted Dark Tones */
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 65%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Neon Gradients */
+    --gradient-neon-primary: linear-gradient(135deg, hsl(180 100% 50%), hsl(220 100% 60%));
+    --gradient-neon-secondary: linear-gradient(135deg, hsl(260 100% 65%), hsl(300 100% 70%));
+    --gradient-dark: linear-gradient(135deg, hsl(220 25% 5%), hsl(220 20% 8%));
+    --gradient-surface: linear-gradient(135deg, hsl(220 20% 8%), hsl(220 15% 12%));
+
+    /* Neon Glows */
+    --glow-cyan: 0 0 20px hsl(180 100% 50% / 0.3), 0 0 40px hsl(180 100% 50% / 0.1);
+    --glow-purple: 0 0 20px hsl(260 100% 65% / 0.3), 0 0 40px hsl(260 100% 65% / 0.1);
+    --glow-blue: 0 0 20px hsl(220 100% 60% / 0.3), 0 0 40px hsl(220 100% 60% / 0.1);
+
+    /* Animation Variables */
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: var(--gradient-dark);
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--gradient-neon-primary);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* Neon Button Variants */
+  .btn-neon-primary {
+    @apply relative overflow-hidden bg-transparent border border-primary text-primary hover:text-primary-foreground;
+    box-shadow: var(--glow-cyan);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-neon-primary:hover {
+    background: var(--gradient-neon-primary);
+    box-shadow: var(--glow-cyan), 0 0 30px hsl(180 100% 50% / 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-neon-secondary {
+    @apply relative overflow-hidden bg-transparent border border-secondary text-secondary hover:text-secondary-foreground;
+    box-shadow: var(--glow-purple);
+    transition: var(--transition-smooth);
+  }
+
+  .btn-neon-secondary:hover {
+    background: var(--gradient-neon-secondary);
+    box-shadow: var(--glow-purple), 0 0 30px hsl(260 100% 65% / 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Neon Cards */
+  .card-neon {
+    @apply relative bg-card border border-border backdrop-blur-sm;
+    background: var(--gradient-surface);
+    transition: var(--transition-smooth);
+  }
+
+  .card-neon:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    box-shadow: var(--glow-cyan);
+    transform: translateY(-4px);
+  }
+
+  /* Neon Text Effects */
+  .text-neon-primary {
+    @apply text-primary;
+    text-shadow: var(--glow-cyan);
+  }
+
+  .text-neon-secondary {
+    @apply text-secondary;
+    text-shadow: var(--glow-purple);
+  }
+
+  /* Animated Underline */
+  .underline-neon {
+    @apply relative;
+  }
+
+  .underline-neon::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background: var(--gradient-neon-primary);
+    transition: var(--transition-smooth);
+  }
+
+  .underline-neon:hover::after {
+    width: 100%;
+  }
+
+  /* Floating Animation */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Pulse Glow Animation */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    from {
+      box-shadow: var(--glow-cyan);
+    }
+    to {
+      box-shadow: var(--glow-cyan), 0 0 40px hsl(180 100% 50% / 0.6);
+    }
+  }
+
+  /* Grid Pattern Background */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: -1px -1px;
+  }
+
+  /* Radial Gradient for Loading Screen */
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
+  }
+
+  /* Loading Screen Animations */
+  .animate-typewriter {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--primary));
+    white-space: nowrap;
+    animation: typewriter 2s steps(20, end), blink-caret 0.75s step-end infinite;
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: hsl(var(--primary)); }
+  }
+
+  /* Enhanced Glow Effects for Loading */
+  .shadow-glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .shadow-glow-purple {
+    box-shadow: var(--glow-purple);
+  }
+
+  .shadow-glow-blue {
+    box-shadow: var(--glow-blue);
+  }
+
+  /* Loading Screen Fade In/Out */
+  .loading-fade-enter {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .loading-fade-enter-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .loading-fade-exit {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .loading-fade-exit-active {
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  /* Smooth Loading Bar Animation */
+  .loading-bar-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .loading-bar-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transform: translateX(-100%);
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Scanning Line Animation */
+  .scanning-line {
+    top: 50%;
+    animation: scanning 3s linear infinite;
+  }
+
+  @keyframes scanning {
+    0% { 
+      top: 0%; 
+      opacity: 0; 
+    }
+    50% { 
+      opacity: 0.6; 
+    }
+    100% { 
+      top: 100%; 
+      opacity: 0; 
+    }
+  }
+}
+    @keyframes letterShimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+  
+      100% {
+        transform: translateX(100%);
+      }
+    }
+  
+    .animate-letter-shimmer {
+      animation: letterShimmer 2s linear infinite;
+    }
