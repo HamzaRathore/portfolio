@@ -3,7 +3,7 @@ export const heroData = {
   name: 'Muhammad Hamza',
   title: 'Full Stack MERN Developer',
   description:
-    'Full Stack MERN Developer with 2+ years of experience building scalable web applications using React.js, Next.js, Node.js, Express.js, and MongoDB. Passionate about clean architecture, robust APIs, and delivering high-quality products.',
+    'Full Stack MERN Developer with 2 years of experience building scalable web applications using React.js, Next.js, Node.js, Express.js, and MongoDB. Passionate about clean architecture, robust APIs, and delivering high-quality products.',
   primaryAction: 'Get In Touch',
   secondaryAction: 'View Resume',
   secondaryActionLink: '/Resume.pdf',
