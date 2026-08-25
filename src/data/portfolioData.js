@@ -12,7 +12,7 @@ export const heroData = {
 export const aboutData = {
   heading: 'About Me',
   description:
-    'Full Stack MERN Developer with 2+ years of experience building scalable web applications using the MERN stack. Expertise includes REST API development, JWT authentication, and integrating complex UI/UX components. Passionate about clean code, team collaboration, and delivering high-quality, user-focused products.',
+    'Full Stack MERN Developer with 2 years of experience building scalable web applications using the MERN stack. Expertise includes REST API development, JWT authentication, and integrating complex UI/UX components. Passionate about clean code, team collaboration, and delivering high-quality, user-focused products.',
   details: [
     {
       label: 'Strengths',
@@ -28,7 +28,7 @@ export const aboutData = {
     },
   ],
   stats: [
-    { value: '2+', label: 'Years Experience' },
+    { value: '2', label: 'Years Experience' },
     { value: '7+', label: 'Major Projects' },
     { value: '15+', label: 'Technologies' },
   ],
