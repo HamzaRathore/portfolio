@@ -6,7 +6,6 @@ import ExperienceSection from './components/ExperienceSection'
 import HeroSection from './components/HeroSection'
 import ProjectsSection from './components/ProjectsSection'
 import SkillsSection from './components/SkillsSection'
-import ThreeBackground from './components/ThreeBackground'
 import {
   aboutData,
   contactData,
@@ -24,10 +23,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [sceneProgress, setSceneProgress] = useState({
-    activeSection: 0,
-    stagedProgress: 0,
-  })
   const mainRef = useRef(null)
   const lenisRef = useRef(null)
 
@@ -63,37 +58,8 @@ function App() {
     }
   }, [])
 
-  // Section Tracking and Camera Progress using GSAP ScrollTrigger
+  // Reveal content as it enters the viewport.
   useGSAP(() => {
-    const sectionIds = ['home', 'about', 'skills', 'experience', 'projects', 'contact']
-    
-    // Animate camera progress based on total scroll
-    ScrollTrigger.create({
-      trigger: 'body',
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 1.5, // Even smoother scrub for camera
-      onUpdate: (self) => {
-        const totalSections = sectionIds.length - 1
-        const progress = self.progress * totalSections
-        setSceneProgress(prev => ({
-          ...prev,
-          stagedProgress: progress
-        }))
-      }
-    })
-
-    // Track active section for Three.js scene transitions
-    sectionIds.forEach((id, index) => {
-      ScrollTrigger.create({
-        trigger: `#${id}`,
-        start: 'top 40%',
-        end: 'bottom 40%',
-        onEnter: () => setSceneProgress(prev => ({ ...prev, activeSection: index })),
-        onEnterBack: () => setSceneProgress(prev => ({ ...prev, activeSection: index })),
-      })
-    })
-
     // Global Reveal Animation System
     const reveals = gsap.utils.toArray('.reveal');
     reveals.forEach((el) => {
@@ -140,11 +106,6 @@ function App() {
 
   return (
     <div className="portfolio-root" ref={mainRef}>
-      <ThreeBackground
-        initials={heroData.initials}
-        activeSection={sceneProgress.activeSection}
-        stagedProgress={sceneProgress.stagedProgress}
-      />
       <div className="bg-grid" aria-hidden="true" />
       <div className="bg-shape shape-one" aria-hidden="true" />
       <div className="bg-shape shape-two" aria-hidden="true" />
@@ -152,7 +113,7 @@ function App() {
 
       <nav className="top-nav">
         <a href="#home" className="brand" onClick={(e) => handleNavLinkClick(e, 'home')}>
-          HR.
+          MH.
         </a>
         <button
           className={`nav-toggle ${isMenuOpen ? 'is-open' : ''}`}
@@ -187,7 +148,7 @@ function App() {
         </div>
       </nav>
 
-      <HeroSection data={heroData} />
+      <HeroSection data={heroData} location={contactData.location} />
       <AboutSection data={aboutData} />
       <SkillsSection skills={skillsData} />
       <ExperienceSection experience={experienceData} />

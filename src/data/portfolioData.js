@@ -3,7 +3,7 @@ export const heroData = {
   name: 'Muhammad Hamza',
   title: 'Full Stack MERN Developer',
   description:
-    'Full Stack MERN Developer with 2 years of experience building scalable web applications using React.js, Next.js, Node.js, Express.js, and MongoDB. Passionate about clean architecture, robust APIs, and delivering high-quality products.',
+    'Full Stack MERN Developer with 2+ years of experience building scalable web applications using React.js, Next.js, Node.js, Express.js, and MongoDB. Passionate about clean architecture, robust APIs, and delivering high-quality products.',
   primaryAction: 'Get In Touch',
   secondaryAction: 'View Resume',
   secondaryActionLink: '/Resume.pdf',
@@ -12,7 +12,7 @@ export const heroData = {
 export const aboutData = {
   heading: 'About Me',
   description:
-    'Full Stack MERN Developer with 2 years of experience building scalable web applications using the MERN stack. Expertise includes REST API development, JWT authentication, and integrating complex UI/UX components. Passionate about clean code, team collaboration, and delivering high-quality, user-focused products.',
+    'Full Stack MERN Developer with 2+ years of experience building scalable web applications using the MERN stack. Expertise includes REST API development, JWT authentication, and integrating complex UI/UX components. Passionate about clean code, team collaboration, and delivering high-quality, user-focused products.',
   details: [
     {
       label: 'Strengths',
@@ -20,7 +20,7 @@ export const aboutData = {
     },
     {
       label: 'Education',
-      text: 'BS Software Engineering — University of Gujranfala Punjab, CGPA: 3.04.',
+      text: 'BS Software Engineering — University of Central Punjab (UCP), CGPA: 3.34 (2020–2024).',
     },
     {
       label: 'Languages',
@@ -28,7 +28,7 @@ export const aboutData = {
     },
   ],
   stats: [
-    { value: '2', label: 'Years Experience' },
+    { value: '2+', label: 'Years Experience' },
     { value: '7+', label: 'Major Projects' },
     { value: '15+', label: 'Technologies' },
   ],
@@ -60,7 +60,7 @@ export const skillsData = [
 export const experienceData = [
   {
     period: 'Aug 2024 - Apr 2025',
-    role: 'Frontend Developer (Internship)',
+    role: 'Frontend Developer (Internship + Job)',
     company: 'RSFSoft',
     summary:
       'Developed responsive web applications using React.js and Tailwind CSS. Applied Node.js and Context API for state management. Integrated REST APIs and handled dynamic data monitoring. Collaborated with an Agile development team to deliver production-ready code.',
@@ -143,15 +143,15 @@ export const projectsData = [
     ],
   },
   {
-    name: 'SHM Validator & Formatter',
+    name: 'JSON Validator & Formatter',
     period: 'Key Project — RSFSoft',
     summary:
-      'Designed a user-friendly SHM validator and formatter with real-time syntax validation and smart error detection.',
+      'Built a responsive JSON Validator & Formatter with real-time syntax validation, automatic formatting, and beautification.',
     stack: ['React.js', 'JavaScript', 'Tailwind CSS'],
     highlights: [
-      'Developed a SHM Validator & Formatter using React.js and Tailwind CSS with real-time syntax validation.',
-      'Designed a modern and user-friendly interface with real-time syntax highlighting and error reporting.',
-      'Improved data accuracy by providing real-time validation by providing data validation and error detectors.',
+      'Implemented real-time JSON syntax validation and error detection.',
+      'Added automatic JSON formatting and beautification.',
+      'Designed a responsive, user-friendly interface for fast validation.',
     ],
   },
 ]
