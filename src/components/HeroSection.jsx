@@ -44,7 +44,6 @@ function HeroSection({ data, location }) {
         <div className="hero-art-orbit hero-art-orbit-two" aria-hidden="true" />
         <img className="hero-portrait" src={portrait} alt={`${data.name}, ${data.title}`} fetchPriority="high" />
         <div className="hero-art-caption"><span>FULL STACK</span><span>ENGINEER</span></div>
-        <span className="hero-art-index">01 / 06</span>
       </aside>
       <a
         href="#about"

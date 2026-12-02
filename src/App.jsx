@@ -62,6 +62,12 @@ function App() {
   useGSAP(() => {
     // Global Reveal Animation System
     const reveals = gsap.utils.toArray('.reveal');
+
+    if (window.matchMedia('(max-width: 1100px)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(reveals, { opacity: 1, visibility: 'visible', x: 0, y: 0, scale: 1, filter: 'none' });
+      return;
+    }
+
     reveals.forEach((el) => {
       gsap.to(el, {
         scrollTrigger: {

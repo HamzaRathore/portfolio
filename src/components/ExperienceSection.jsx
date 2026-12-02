@@ -15,6 +15,11 @@ function ExperienceSection({ experience }) {
   useGSAP(() => {
     if (!timelineRef.current || !dotRef.current) return;
 
+    if (window.matchMedia('(max-width: 1100px)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(dotRef.current, { opacity: 1, '--dot-y': '0px' });
+      return;
+    }
+
     // Animate the scrolling dot along the timeline
     gsap.fromTo(dotRef.current, 
       { '--dot-y': '0px' },

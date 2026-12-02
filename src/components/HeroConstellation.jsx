@@ -24,12 +24,12 @@ function HeroConstellation() {
       canvas.height = Math.round(bounds.height * pixelRatio)
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
 
-      const count = window.innerWidth < 700 ? 30 : 54
+      const count = window.innerWidth < 700 ? 34 : 64
       network.points = Array.from({ length: count }, () => ({
         x: network.width * (0.34 + Math.random() * 0.68),
         y: network.height * (Math.random() * 0.96 + 0.02),
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: (Math.random() - 0.5) * 0.2,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.28,
         radius: 1 + Math.random() * 1.1,
         signal: Math.random() > 0.82,
       }))
@@ -42,8 +42,8 @@ function HeroConstellation() {
       const elapsed = performance.now() / 1000
       context.clearRect(0, 0, width, height)
 
-      const targetOffsetX = pointer.x === null ? 0 : ((pointer.x / width) - 0.5) * -12
-      const targetOffsetY = pointer.y === null ? 0 : ((pointer.y / height) - 0.5) * -10
+      const targetOffsetX = pointer.x === null ? 0 : ((pointer.x / width) - 0.5) * -20
+      const targetOffsetY = pointer.y === null ? 0 : ((pointer.y / height) - 0.5) * -16
       network.offsetX += (targetOffsetX - network.offsetX) * 0.025
       network.offsetY += (targetOffsetY - network.offsetY) * 0.025
 
@@ -66,22 +66,22 @@ function HeroConstellation() {
           const nextX = next.x + network.offsetX
           const nextY = next.y + network.offsetY
           const distance = Math.hypot(nextX - x, nextY - y)
-          const reach = point.signal || next.signal ? 142 : 112
+          const reach = point.signal || next.signal ? 154 : 122
 
           if (distance < reach) {
-            const opacity = (1 - distance / reach) * (point.signal || next.signal ? 0.2 : 0.12)
+            const opacity = (1 - distance / reach) * (point.signal || next.signal ? 0.34 : 0.2)
             context.beginPath()
             context.moveTo(x, y)
             context.lineTo(nextX, nextY)
             context.strokeStyle = `rgba(83, 117, 69, ${opacity})`
-            context.lineWidth = point.signal || next.signal ? 0.9 : 0.65
+            context.lineWidth = point.signal || next.signal ? 1.1 : 0.8
             context.stroke()
 
             if ((point.signal || next.signal) && (index + nextIndex) % 3 === 0) {
-              const progress = (elapsed * 0.2 + ((index + nextIndex) % 7) / 7) % 1
+              const progress = (elapsed * 0.3 + ((index + nextIndex) % 7) / 7) % 1
               context.beginPath()
-              context.arc(x + (nextX - x) * progress, y + (nextY - y) * progress, 1.5, 0, Math.PI * 2)
-              context.fillStyle = 'rgba(78, 119, 61, 0.78)'
+              context.arc(x + (nextX - x) * progress, y + (nextY - y) * progress, 1.9, 0, Math.PI * 2)
+              context.fillStyle = 'rgba(78, 119, 61, 0.92)'
               context.fill()
             }
           }
@@ -89,7 +89,7 @@ function HeroConstellation() {
 
         context.beginPath()
         context.arc(x, y, point.signal ? point.radius + 0.5 : point.radius, 0, Math.PI * 2)
-        context.fillStyle = point.signal ? 'rgba(98, 137, 76, 0.76)' : 'rgba(98, 137, 76, 0.4)'
+        context.fillStyle = point.signal ? 'rgba(84, 126, 64, 0.94)' : 'rgba(98, 137, 76, 0.58)'
         if (point.signal) {
           context.shadowBlur = 10
           context.shadowColor = 'rgba(127, 165, 97, 0.58)'
