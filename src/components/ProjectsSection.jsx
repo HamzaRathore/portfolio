@@ -22,6 +22,18 @@ function ProjectsSection({ projects }) {
               </span>
             </header>
 
+            {project.url && (
+              <a
+                className="project-live-link"
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Visit ${project.name} live website (opens in a new tab)`}
+              >
+                Visit live website <span aria-hidden="true">↗</span>
+              </a>
+            )}
+
             <p>{project.summary}</p>
 
             <div className="tag-list">

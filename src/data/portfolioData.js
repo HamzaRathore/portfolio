@@ -29,7 +29,7 @@ export const aboutData = {
   ],
   stats: [
     { value: '2+', label: 'Years Experience' },
-    { value: '7+', label: 'Major Projects' },
+    { value: '8+', label: 'Major Projects' },
     { value: '15+', label: 'Technologies' },
   ],
 }
@@ -80,6 +80,7 @@ export const projectsData = [
   {
     name: 'Developers Map',
     period: 'Key Project — IVT Technologies',
+    url: 'https://developersmap.ai/',
     summary:
       'Engineered secure REST APIs with JWT authentication and RBAC, Google Maps API integration, and automated brochure generation for a real estate project management platform.',
     stack: ['Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'JWT', 'Google Maps API'],
@@ -115,6 +116,20 @@ export const projectsData = [
       'Built reusable UI components for email campaign management, tracking, and analytics dashboards.',
       'Contributed to backend development by implementing selected API endpoints using Python.',
       'Supported email processing, delivery tracking, and analytics pipeline features.',
+    ],
+  },
+  {
+    name: 'Medwin Clinicians',
+    period: 'Key Project — IVT Technologies',
+    url: 'https://www.medwinclinicians.com/',
+    summary:
+      'Built a multi-page healthcare website for a physician-led clinic, presenting its medical services and guiding patients to online appointment scheduling.',
+    stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Wouter', 'TanStack Query', 'Acuity Scheduling'],
+    highlights: [
+      'Created dedicated pages for primary care, immigration exams, weight loss, IV therapy, aesthetics, telehealth, and other clinic services.',
+      'Added a service-aware appointment flow that embeds the matching Acuity calendar and supports preselected services from URL parameters.',
+      'Implemented reusable page sections, lazy-loaded routes, and responsive layouts across the clinic website.',
+      'Added per-page SEO metadata, canonical URLs, social sharing tags, and support for structured data.',
     ],
   },
   {

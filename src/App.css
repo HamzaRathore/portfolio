@@ -705,6 +705,32 @@
   line-height: 1.68;
 }
 
+.project-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  color: #607c4c;
+  font-size: 0.84rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.project-live-link span {
+  transition: transform 180ms ease;
+}
+
+.project-live-link:hover span,
+.project-live-link:focus-visible span {
+  transform: translate(2px, -2px);
+}
+
+.project-live-link:focus-visible {
+  outline: 2px solid #829f69;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .project-highlights {
   margin-top: 0.9rem;
   display: grid;
