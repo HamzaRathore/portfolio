@@ -83,7 +83,7 @@ export const projectsData = [
     url: 'https://developersmap.ai/',
     summary:
       'Engineered secure REST APIs with JWT authentication and RBAC, Google Maps API integration, and automated brochure generation for a real estate project management platform.',
-    stack: ['Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS', 'JWT', 'Google Maps API'],
+    stack: ['Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Payload CMS', 'Tailwind CSS', 'JWT', 'Google Maps API'],
     highlights: [
       'Engineered secure REST APIs with JWT authentication and RBAC, enabling role-specific access for multiple user types.',
       'Built project and unit management modules with structured relational data handling between MongoDB models.',
@@ -148,6 +148,7 @@ export const projectsData = [
   {
     name: 'SVG Color Editor',
     period: 'Key Project — RSFSoft',
+    url: 'https://svg-color-picker.netlify.app/editor/upload',
     summary:
       'Built a feature-rich web-based SVG editor with dynamic element manipulation, layer management, and multi-format export support.',
     stack: ['React.js', 'JavaScript', 'Tailwind CSS'],
